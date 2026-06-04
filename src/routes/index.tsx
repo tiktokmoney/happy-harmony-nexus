@@ -5,9 +5,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "S&M Enterprises — Mobile Auto Detailing in Atlanta" },
-      { name: "description", content: "Premium mobile auto detailing serving Atlanta from 612 Lee St SW. Showroom shine, delivered to your driveway." },
+      { name: "description", content: "Mobile detailing for cars, bikes, boats, ATVs & semis — plus lawncare, pressure washing, painting, remodeling, and tires. Serving Atlanta from 612 Lee St SW." },
       { property: "og:title", content: "S&M Enterprises — Mobile Auto Detailing in Atlanta" },
-      { property: "og:description", content: "Premium mobile auto detailing serving Atlanta. Showroom shine, delivered to your driveway." },
+      { property: "og:description", content: "Detailing for every ride and a full-service crew for your home — all from one Atlanta team." },
     ],
   }),
   component: Index,
@@ -97,9 +97,9 @@ function Index() {
             className="text-[clamp(3rem,8.5vw,7.5rem)] font-normal leading-[0.92] tracking-[-0.03em] text-foreground"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Every car
+            Every ride,
             <br />
-            deserves a{" "}
+            every yard, a{" "}
             <span className="italic text-primary" style={{ fontWeight: 400 }}>
               second
             </span>
@@ -125,10 +125,10 @@ function Index() {
 
           <div className="mt-12 grid max-w-2xl grid-cols-1 gap-8 sm:grid-cols-[1fr_auto]">
             <p className="text-base leading-relaxed text-muted-foreground md:text-lg">
-              <span className="text-foreground">S&amp;M Enterprises</span> is a mobile
-              detailing studio rolling out of Southwest Atlanta — hand-washing classics,
-              correcting paint, and bringing showroom chrome back to life in your own
-              driveway.
+              <span className="text-foreground">S&amp;M Enterprises</span> details
+              cars, bikes, boats, ATVs and semi trucks — classic or brand new — and
+              the same trusted crew handles your lawncare, pressure washing, painting,
+              window cleaning, home remodeling, and tires.
             </p>
             <div className="flex flex-col gap-2 border-l border-foreground/15 pl-6 font-mono text-[11px] uppercase tracking-wider text-muted-foreground sm:items-end sm:border-l-0 sm:border-r sm:pl-0 sm:pr-6 sm:text-right">
               <span>Open today</span>
@@ -217,24 +217,30 @@ function Index() {
       <div className="relative z-10 border-y border-foreground/10 bg-background/40 backdrop-blur">
         <div className="flex animate-[scroll_40s_linear_infinite] gap-12 whitespace-nowrap px-6 py-4 font-mono text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
           {[
-            "Hand wash",
-            "Paint correction",
-            "Ceramic coating",
-            "Interior renewal",
-            "Engine bay",
-            "Headlight restoration",
-            "Classic restoration",
-            "Wheel & chrome",
+            "Cars",
+            "Bikes",
+            "Boats",
+            "ATVs",
+            "Semi trucks",
+            "Lawncare",
+            "Pressure washing",
+            "Window cleaning",
+            "Painting",
+            "Home remodeling",
+            "Tires",
           ]
             .concat([
-              "Hand wash",
-              "Paint correction",
-              "Ceramic coating",
-              "Interior renewal",
-              "Engine bay",
-              "Headlight restoration",
-              "Classic restoration",
-              "Wheel & chrome",
+              "Cars",
+              "Bikes",
+              "Boats",
+              "ATVs",
+              "Semi trucks",
+              "Lawncare",
+              "Pressure washing",
+              "Window cleaning",
+              "Painting",
+              "Home remodeling",
+              "Tires",
             ])
             .map((s, i) => (
               <span key={i} className="flex items-center gap-12">
@@ -244,6 +250,172 @@ function Index() {
             ))}
         </div>
       </div>
+
+      {/* Detailing — every vehicle */}
+      <section id="services" className="relative z-10 mx-auto max-w-[1400px] px-6 py-24 lg:px-10">
+        <div className="mb-12 flex items-end justify-between gap-6">
+          <div>
+            <div className="mb-4 font-mono text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
+              [ 02 / Detailing Menu ]
+            </div>
+            <h2
+              className="text-[clamp(2rem,5vw,4rem)] font-normal leading-[0.95] tracking-[-0.02em]"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
+              If it rolls, floats,
+              <br />
+              or rips —{" "}
+              <span className="italic text-primary">we detail it.</span>
+            </h2>
+          </div>
+          <p className="hidden max-w-xs text-sm text-muted-foreground md:block">
+            Not just classic cars. We bring the same shine to anything with a paint job, a windshield, or a saddle.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-sm bg-foreground/10 md:grid-cols-3 lg:grid-cols-5">
+          {[
+            { n: "01", t: "Cars", d: "Daily drivers to weekend showpieces. New or classic." },
+            { n: "02", t: "Motorcycles", d: "Frame-up cleans, chrome polish, leather care." },
+            { n: "03", t: "Boats", d: "Hull wash, oxidation removal, deck and cabin renewal." },
+            { n: "04", t: "ATVs", d: "Mud out, plastics restored, ready for the next ride." },
+            { n: "05", t: "Semi Trucks", d: "Cab, trailer, tanks — rolling billboards made spotless." },
+          ].map((s) => (
+            <div key={s.n} className="group relative flex flex-col justify-between bg-background p-6 transition-colors hover:bg-foreground/5">
+              <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">{s.n}</div>
+              <div className="mt-10">
+                <div
+                  className="text-2xl tracking-tight"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  {s.t}
+                </div>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.d}</p>
+              </div>
+              <span className="mt-6 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-foreground/60 transition-colors group-hover:text-primary">
+                Book →
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Beyond the driveway */}
+      <section id="studio" className="relative z-10 border-t border-foreground/10 bg-foreground/[0.02]">
+        <div className="mx-auto max-w-[1400px] px-6 py-24 lg:px-10">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <div className="mb-4 font-mono text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
+                [ 03 / Beyond the Driveway ]
+              </div>
+              <h2
+                className="text-[clamp(2rem,4.5vw,3.5rem)] font-normal leading-[0.95] tracking-[-0.02em]"
+                style={{ fontFamily: "var(--font-display)" }}
+              >
+                One crew.{" "}
+                <span className="italic text-primary">A whole list</span> of jobs done right.
+              </h2>
+              <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
+                Detailing pays the bills, but our team is bigger than that. From the curb to the roofline, here&apos;s everything else we&apos;ll show up for.
+              </p>
+              <a
+                href="#book"
+                className="mt-8 inline-flex items-center gap-3 text-sm font-medium text-foreground"
+              >
+                <span className="font-mono text-xs text-muted-foreground">REQUEST</span>
+                <span className="underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-primary">
+                  a free estimate
+                </span>
+              </a>
+            </div>
+
+            <ul className="grid grid-cols-1 gap-px bg-foreground/10 lg:col-span-8 sm:grid-cols-2">
+              {[
+                { n: "06", t: "Lawncare", d: "Cuts, edges, cleanups — yard kept sharp on schedule." },
+                { n: "07", t: "Pressure Washing", d: "Driveways, decks, siding, fleets. Power without damage." },
+                { n: "08", t: "Window Cleaning", d: "Streak-free inside and out, residential & storefront." },
+                { n: "09", t: "Painting", d: "Interior & exterior, prep done right, lines kept clean." },
+                { n: "10", t: "Home Remodeling", d: "Updates, repairs, and full refreshes for your space." },
+                { n: "11", t: "Tires", d: "We sell tires too — mounted and ready, ask for sizes." },
+              ].map((s) => (
+                <li key={s.n} className="flex items-start gap-5 bg-background p-6">
+                  <span className="mt-1 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">{s.n}</span>
+                  <div>
+                    <div className="text-lg" style={{ fontFamily: "var(--font-display)" }}>{s.t}</div>
+                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{s.d}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA / contact */}
+      <section id="book" className="relative z-10 border-t border-foreground/10">
+        <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-12 px-6 py-24 lg:grid-cols-12 lg:px-10">
+          <div className="lg:col-span-7">
+            <div className="mb-4 font-mono text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
+              [ 04 / Get on the Schedule ]
+            </div>
+            <h2
+              className="text-[clamp(2.5rem,6vw,5rem)] font-normal leading-[0.95] tracking-[-0.02em]"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
+              Tell us what needs <span className="italic text-primary">done.</span>
+            </h2>
+            <p className="mt-6 max-w-md text-base text-muted-foreground">
+              Detail, lawn, paint, tires — give us a call or a text. We&apos;ll lock in a time and roll out to you.
+            </p>
+            <div className="mt-10 flex flex-wrap items-center gap-6">
+              <a
+                href="tel:+14045550199"
+                className="inline-flex items-center gap-4 rounded-full bg-primary px-7 py-4 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
+              >
+                Call (404) 555·0199
+                <span className="h-2 w-2 rounded-full bg-primary-foreground/70" />
+              </a>
+              <a
+                href="sms:+14045550199"
+                className="text-sm font-medium underline decoration-foreground/30 underline-offset-4 hover:decoration-primary"
+              >
+                Text the crew
+              </a>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="rounded-sm border border-foreground/10 bg-foreground/[0.03] p-8">
+              <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Studio</div>
+              <div className="mt-2 text-xl" style={{ fontFamily: "var(--font-display)" }}>
+                S&amp;M Enterprises
+              </div>
+              <div className="mt-4 space-y-3 text-sm text-muted-foreground">
+                <div>612 Lee St SW<br />Atlanta, GA 30310</div>
+                <div className="h-px bg-foreground/10" />
+                <div>
+                  <div className="font-mono text-[10px] uppercase tracking-widest">Hours</div>
+                  <div className="mt-1 text-foreground">Mon — Sun · 08:00 — 20:00</div>
+                  <div>By appointment</div>
+                </div>
+                <div className="h-px bg-foreground/10" />
+                <div>
+                  <div className="font-mono text-[10px] uppercase tracking-widest">Service area</div>
+                  <div className="mt-1 text-foreground">Atlanta metro · mobile to your driveway</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="relative z-10 border-t border-foreground/10">
+        <div className="mx-auto flex max-w-[1400px] flex-col items-start justify-between gap-4 px-6 py-8 font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground md:flex-row md:items-center lg:px-10">
+          <span>© {new Date().getFullYear()} S&amp;M Enterprises · Atlanta, GA</span>
+          <span>Detail · Lawn · Paint · Remodel · Tires</span>
+        </div>
+      </footer>
 
       <style>{`
         @keyframes scroll {
