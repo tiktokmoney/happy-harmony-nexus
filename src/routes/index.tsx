@@ -285,28 +285,84 @@ function Index() {
 
         <div className="grid grid-cols-2 gap-px overflow-hidden rounded-sm bg-foreground/10 md:grid-cols-3 lg:grid-cols-5">
           {[
-            { n: "01", t: "Cars", d: "Daily drivers to weekend showpieces. New or classic." },
-            { n: "02", t: "Motorcycles", d: "Frame-up cleans, chrome polish, leather care." },
-            { n: "03", t: "Boats", d: "Hull wash, oxidation removal, deck and cabin renewal." },
-            { n: "04", t: "ATVs", d: "Mud out, plastics restored, ready for the next ride." },
-            { n: "05", t: "Semi Trucks", d: "Cab, trailer, tanks — rolling billboards made spotless." },
+            { n: "01", t: "Cars", d: "Daily drivers to weekend showpieces. New or classic.", img: heroAsset.url },
+            { n: "02", t: "Motorcycles", d: "Frame-up cleans, chrome polish, leather care.", img: svcMoto },
+            { n: "03", t: "Boats", d: "Hull wash, oxidation removal, deck & cabin renewal.", img: svcBoat },
+            { n: "04", t: "ATVs", d: "Mud out, plastics restored, ready for the next ride.", img: svcWash },
+            { n: "05", t: "Semi Trucks", d: "Cab, trailer, tanks — rolling billboards made spotless.", img: svcTires },
           ].map((s) => (
-            <div key={s.n} className="group relative flex flex-col justify-between bg-background p-6 transition-colors hover:bg-foreground/5">
-              <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">{s.n}</div>
-              <div className="mt-10">
-                <div
-                  className="text-2xl tracking-tight"
-                  style={{ fontFamily: "var(--font-display)" }}
-                >
+            <div key={s.n} className="group relative flex flex-col bg-background transition-colors hover:bg-foreground/5">
+              <div className="relative aspect-[4/5] overflow-hidden">
+                <img
+                  src={s.img}
+                  alt={s.t}
+                  loading="lazy"
+                  className="h-full w-full object-cover grayscale transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/10 to-transparent" />
+                <div className="absolute left-4 top-4 font-mono text-[10px] uppercase tracking-widest text-foreground/80">{s.n}</div>
+              </div>
+              <div className="flex flex-1 flex-col p-5">
+                <div className="text-xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>
                   {s.t}
                 </div>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.d}</p>
+                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{s.d}</p>
+                <span className="mt-4 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-foreground/60 transition-colors group-hover:text-primary">
+                  Book →
+                </span>
               </div>
-              <span className="mt-6 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-foreground/60 transition-colors group-hover:text-primary">
-                Book →
-              </span>
             </div>
           ))}
+        </div>
+
+        {/* Before / after gallery */}
+        <div className="mt-24">
+          <div className="mb-10 flex items-end justify-between gap-6">
+            <div>
+              <div className="mb-4 font-mono text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
+                [ 02b / Receipts ]
+              </div>
+              <h3
+                className="text-[clamp(1.75rem,4vw,3rem)] font-normal leading-[0.95] tracking-[-0.02em]"
+                style={{ fontFamily: "var(--font-display)" }}
+              >
+                Before. <span className="italic text-primary">After.</span> No filter.
+              </h3>
+            </div>
+            <p className="hidden max-w-xs text-sm text-muted-foreground md:block">
+              Real customer rides. Hover or tap a frame to slide between the two.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {[
+              { before: ba1Before, after: ba1After, label: "Exterior · mud → mirror" },
+              { before: ba2Before, after: ba2After, label: "Interior · daily mess → showroom" },
+            ].map((p) => (
+              <figure key={p.label} className="group relative overflow-hidden rounded-sm border border-foreground/10">
+                <div className="relative aspect-[4/3]">
+                  <img src={p.before} alt={`${p.label} — before`} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                  <img
+                    src={p.after}
+                    alt={`${p.label} — after`}
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover [clip-path:polygon(50%_0,100%_0,100%_100%,50%_100%)] transition-all duration-700 group-hover:[clip-path:polygon(0_0,100%_0,100%_100%,0_100%)]"
+                  />
+                  <div className="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-background/80 transition-opacity duration-700 group-hover:opacity-0" />
+                  <span className="absolute left-3 top-3 rounded-full bg-background/80 px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-foreground backdrop-blur">
+                    Before
+                  </span>
+                  <span className="absolute right-3 top-3 rounded-full bg-primary px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-primary-foreground">
+                    After
+                  </span>
+                </div>
+                <figcaption className="flex items-center justify-between border-t border-foreground/10 bg-background/60 px-4 py-3 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+                  <span>{p.label}</span>
+                  <span className="text-foreground/60">hover →</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -341,22 +397,104 @@ function Index() {
 
             <ul className="grid grid-cols-1 gap-px bg-foreground/10 lg:col-span-8 sm:grid-cols-2">
               {[
-                { n: "06", t: "Lawncare", d: "Cuts, edges, cleanups — yard kept sharp on schedule." },
-                { n: "07", t: "Pressure Washing", d: "Driveways, decks, siding, fleets. Power without damage." },
-                { n: "08", t: "Window Cleaning", d: "Streak-free inside and out, residential & storefront." },
-                { n: "09", t: "Painting", d: "Interior & exterior, prep done right, lines kept clean." },
-                { n: "10", t: "Home Remodeling", d: "Updates, repairs, and full refreshes for your space." },
-                { n: "11", t: "Tires", d: "We sell tires too — mounted and ready, ask for sizes." },
+                { n: "06", t: "Lawncare", d: "Cuts, edges, cleanups — yard kept sharp on schedule.", img: svcLawn },
+                { n: "07", t: "Pressure Washing", d: "Driveways, decks, siding, fleets. Power without damage.", img: svcWash },
+                { n: "08", t: "Window Cleaning", d: "Streak-free inside and out, residential & storefront.", img: svcRemodel },
+                { n: "09", t: "Painting", d: "Interior & exterior, prep done right, lines kept clean.", img: svcRemodel },
+                { n: "10", t: "Home Remodeling", d: "Updates, repairs, and full refreshes for your space.", img: svcRemodel },
+                { n: "11", t: "Tires", d: "We sell tires too — mounted and ready, ask for sizes.", img: svcTires },
               ].map((s) => (
-                <li key={s.n} className="flex items-start gap-5 bg-background p-6">
-                  <span className="mt-1 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">{s.n}</span>
-                  <div>
-                    <div className="text-lg" style={{ fontFamily: "var(--font-display)" }}>{s.t}</div>
-                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{s.d}</p>
+                <li key={s.n} className="group relative flex items-stretch gap-0 overflow-hidden bg-background">
+                  <div className="relative h-auto w-28 shrink-0 overflow-hidden sm:w-32">
+                    <img src={s.img} alt={s.t} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                  </div>
+                  <div className="flex flex-1 items-start gap-4 p-5">
+                    <span className="mt-1 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">{s.n}</span>
+                    <div>
+                      <div className="text-lg" style={{ fontFamily: "var(--font-display)" }}>{s.t}</div>
+                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{s.d}</p>
+                    </div>
                   </div>
                 </li>
               ))}
             </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Map + hours */}
+      <section id="visit" className="relative z-10 border-t border-foreground/10">
+        <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-0 lg:grid-cols-12">
+          <div className="relative lg:col-span-7">
+            <div className="absolute left-6 top-6 z-10 rounded-full bg-background/85 px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest text-foreground backdrop-blur lg:left-10 lg:top-10">
+              [ 04 / Find the Studio ]
+            </div>
+            <iframe
+              title="S&M Enterprises — 612 Lee St SW, Atlanta, GA 30310"
+              src="https://www.google.com/maps?q=612+Lee+St+SW,+Atlanta,+GA+30310&output=embed"
+              loading="lazy"
+              className="h-[420px] w-full grayscale lg:h-full lg:min-h-[560px]"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
+          <div className="flex flex-col justify-between gap-10 border-t border-foreground/10 bg-foreground/[0.02] p-8 lg:col-span-5 lg:border-l lg:border-t-0 lg:p-12">
+            <div>
+              <h2
+                className="text-[clamp(2rem,4vw,3rem)] font-normal leading-[0.95] tracking-[-0.02em]"
+                style={{ fontFamily: "var(--font-display)" }}
+              >
+                Roll through, or we <span className="italic text-primary">roll out.</span>
+              </h2>
+              <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+                We work mobile across the Atlanta metro and keep a shop on Lee St SW for drop-offs, tire pickup, and meet-ups.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+              <div>
+                <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Studio</div>
+                <div className="mt-2 text-foreground">612 Lee St SW</div>
+                <div className="text-muted-foreground">Atlanta, GA 30310</div>
+                <a
+                  href="https://www.google.com/maps/dir/?api=1&destination=612+Lee+St+SW,+Atlanta,+GA+30310"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-3 inline-block text-xs underline decoration-foreground/30 underline-offset-4 hover:decoration-primary"
+                >
+                  Get directions →
+                </a>
+              </div>
+              <div>
+                <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Contact</div>
+                <a href="tel:+14045550199" className="mt-2 block text-foreground hover:text-primary">
+                  (404) 555·0199
+                </a>
+                <a href="sms:+14045550199" className="block text-muted-foreground hover:text-primary">
+                  Text anytime
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <div className="mb-3 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Hours</div>
+              <ul className="divide-y divide-foreground/10 text-sm">
+                {[
+                  ["Monday", "08:00 — 20:00"],
+                  ["Tuesday", "08:00 — 20:00"],
+                  ["Wednesday", "08:00 — 20:00"],
+                  ["Thursday", "08:00 — 20:00"],
+                  ["Friday", "08:00 — 20:00"],
+                  ["Saturday", "08:00 — 20:00"],
+                  ["Sunday", "By appointment"],
+                ].map(([d, h]) => (
+                  <li key={d} className="flex items-center justify-between py-2">
+                    <span className="text-muted-foreground">{d}</span>
+                    <span className="font-mono text-xs text-foreground">{h}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </section>
