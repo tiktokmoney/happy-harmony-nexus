@@ -1,5 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import heroAsset from "@/assets/hero-car.png.asset.json";
+import svcBoat from "@/assets/svc-boat.jpg";
+import svcMoto from "@/assets/svc-moto.jpg";
+import svcLawn from "@/assets/svc-lawn.jpg";
+import svcWash from "@/assets/svc-wash.jpg";
+import svcRemodel from "@/assets/svc-remodel.jpg";
+import svcTires from "@/assets/svc-tires.jpg";
+import ba1Before from "@/assets/ba1-before.jpg";
+import ba1After from "@/assets/ba1-after.jpg";
+import ba2Before from "@/assets/ba2-before.jpg";
+import ba2After from "@/assets/ba2-after.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
