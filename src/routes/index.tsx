@@ -5,9 +5,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "S&M Enterprises — Mobile Auto Detailing in Atlanta" },
-      { name: "description", content: "Premium mobile auto detailing serving Atlanta from 612 Lee St SW. Showroom shine, delivered to your driveway." },
+      { name: "description", content: "Mobile detailing for cars, bikes, boats, ATVs & semis — plus lawncare, pressure washing, painting, remodeling, and tires. Serving Atlanta from 612 Lee St SW." },
       { property: "og:title", content: "S&M Enterprises — Mobile Auto Detailing in Atlanta" },
-      { property: "og:description", content: "Premium mobile auto detailing serving Atlanta. Showroom shine, delivered to your driveway." },
+      { property: "og:description", content: "Detailing for every ride and a full-service crew for your home — all from one Atlanta team." },
     ],
   }),
   component: Index,
@@ -97,9 +97,9 @@ function Index() {
             className="text-[clamp(3rem,8.5vw,7.5rem)] font-normal leading-[0.92] tracking-[-0.03em] text-foreground"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Every car
+            Every ride,
             <br />
-            deserves a{" "}
+            every yard, a{" "}
             <span className="italic text-primary" style={{ fontWeight: 400 }}>
               second
             </span>
@@ -125,10 +125,10 @@ function Index() {
 
           <div className="mt-12 grid max-w-2xl grid-cols-1 gap-8 sm:grid-cols-[1fr_auto]">
             <p className="text-base leading-relaxed text-muted-foreground md:text-lg">
-              <span className="text-foreground">S&amp;M Enterprises</span> is a mobile
-              detailing studio rolling out of Southwest Atlanta — hand-washing classics,
-              correcting paint, and bringing showroom chrome back to life in your own
-              driveway.
+              <span className="text-foreground">S&amp;M Enterprises</span> details
+              cars, bikes, boats, ATVs and semi trucks — classic or brand new — and
+              the same trusted crew handles your lawncare, pressure washing, painting,
+              window cleaning, home remodeling, and tires.
             </p>
             <div className="flex flex-col gap-2 border-l border-foreground/15 pl-6 font-mono text-[11px] uppercase tracking-wider text-muted-foreground sm:items-end sm:border-l-0 sm:border-r sm:pl-0 sm:pr-6 sm:text-right">
               <span>Open today</span>
