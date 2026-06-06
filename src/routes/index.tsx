@@ -91,15 +91,16 @@ function Index() {
             </a>
           ))}
         </nav>
-        <a
-          href="#book"
-          className="group relative inline-flex items-center gap-3 rounded-full bg-foreground px-1 py-1 pl-5 text-sm font-medium text-background"
+        <button
+          type="button"
+          onClick={() => openContact()}
+          className="group relative inline-flex cursor-pointer items-center gap-3 rounded-full bg-foreground px-1 py-1 pl-5 text-sm font-medium text-background"
         >
           Book the crew
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform group-hover:rotate-45">
             ↗
           </span>
-        </a>
+        </button>
       </header>
 
       {/* Hero grid */}
@@ -168,13 +169,14 @@ function Index() {
           </div>
 
           <div className="mt-12 flex flex-wrap items-center gap-6">
-            <a
-              href="#book"
-              className="group inline-flex items-center gap-4 rounded-full bg-primary px-7 py-4 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
+            <button
+              type="button"
+              onClick={() => openContact("Detail")}
+              className="group inline-flex cursor-pointer items-center gap-4 rounded-full bg-primary px-7 py-4 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
             >
               Reserve a detail
               <span className="h-2 w-2 rounded-full bg-primary-foreground/70 transition-transform group-hover:scale-150" />
-            </a>
+            </button>
             <a
               href="tel:+14045550199"
               className="group inline-flex items-center gap-3 text-sm font-medium text-foreground"
