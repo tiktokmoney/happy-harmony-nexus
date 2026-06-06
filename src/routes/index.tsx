@@ -552,18 +552,19 @@ function Index() {
               Detail, lawn, paint, tires — give us a call or a text. We&apos;ll lock in a time and roll out to you.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-6">
+              <button
+                type="button"
+                onClick={() => openContact()}
+                className="inline-flex cursor-pointer items-center gap-4 rounded-full bg-primary px-7 py-4 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
+              >
+                Start a request
+                <span className="h-2 w-2 rounded-full bg-primary-foreground/70" />
+              </button>
               <a
                 href="tel:+14045550199"
-                className="inline-flex items-center gap-4 rounded-full bg-primary px-7 py-4 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
-              >
-                Call (404) 555·0199
-                <span className="h-2 w-2 rounded-full bg-primary-foreground/70" />
-              </a>
-              <a
-                href="sms:+14045550199"
                 className="text-sm font-medium underline decoration-foreground/30 underline-offset-4 hover:decoration-primary"
               >
-                Text the crew
+                Or call (404) 555·0199
               </a>
             </div>
           </div>
