@@ -410,15 +410,25 @@ function Index() {
               <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
                 Detailing pays the bills, but our team is bigger than that. From the curb to the roofline, here&apos;s everything else we&apos;ll show up for.
               </p>
-              <a
-                href="#book"
-                className="mt-8 inline-flex items-center gap-3 text-sm font-medium text-foreground"
-              >
-                <span className="font-mono text-xs text-muted-foreground">REQUEST</span>
-                <span className="underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-primary">
-                  a free estimate
-                </span>
-              </a>
+              <div className="mt-8 flex flex-wrap items-center gap-5">
+                <Link
+                  to="/services"
+                  className="group inline-flex items-center gap-3 rounded-full border border-foreground/20 px-5 py-3 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
+                >
+                  See all services
+                  <span className="transition-transform group-hover:translate-x-1">→</span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => openContact()}
+                  className="inline-flex cursor-pointer items-center gap-3 text-sm font-medium text-foreground"
+                >
+                  <span className="font-mono text-xs text-muted-foreground">REQUEST</span>
+                  <span className="underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-primary">
+                    a free estimate
+                  </span>
+                </button>
+              </div>
             </div>
 
             <ul className="grid grid-cols-1 gap-px bg-foreground/10 lg:col-span-8 sm:grid-cols-2">
