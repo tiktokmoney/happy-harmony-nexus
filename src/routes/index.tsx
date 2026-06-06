@@ -37,6 +37,13 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const [contactOpen, setContactOpen] = useState(false);
+  const [contactPrefill, setContactPrefill] = useState<string>("");
+  const openContact = (prefill = "") => {
+    setContactPrefill(prefill);
+    setContactOpen(true);
+  };
+
   return (
     <main
       className="relative min-h-screen overflow-hidden bg-background text-foreground"
