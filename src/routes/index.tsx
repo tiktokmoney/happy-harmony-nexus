@@ -310,8 +310,8 @@ function Index() {
             { n: "01", t: "Cars", d: "Daily drivers to weekend showpieces. New or classic.", img: heroAsset.url },
             { n: "02", t: "Motorcycles", d: "Frame-up cleans, chrome polish, leather care.", img: svcMoto },
             { n: "03", t: "Boats", d: "Hull wash, oxidation removal, deck & cabin renewal.", img: svcBoat },
-            { n: "04", t: "ATVs", d: "Mud out, plastics restored, ready for the next ride.", img: svcWash },
-            { n: "05", t: "Semi Trucks", d: "Cab, trailer, tanks — rolling billboards made spotless.", img: svcTires },
+            { n: "04", t: "ATVs", d: "Mud out, plastics restored, ready for the next ride.", img: svcAtv },
+            { n: "05", t: "Semi Trucks", d: "Cab, trailer, tanks — rolling billboards made spotless.", img: svcSemi },
           ].map((s) => (
             <div key={s.n} className="group relative flex flex-col bg-background transition-colors hover:bg-foreground/5">
               <div className="relative aspect-[4/5] overflow-hidden">
@@ -329,9 +329,13 @@ function Index() {
                   {s.t}
                 </div>
                 <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{s.d}</p>
-                <span className="mt-4 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-foreground/60 transition-colors group-hover:text-primary">
+                <button
+                  type="button"
+                  onClick={() => openContact(s.t)}
+                  className="mt-4 inline-flex cursor-pointer items-center gap-2 self-start font-mono text-[10px] uppercase tracking-widest text-foreground/60 transition-colors group-hover:text-primary"
+                >
                   Book →
-                </span>
+                </button>
               </div>
             </div>
           ))}
