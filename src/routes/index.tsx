@@ -611,6 +611,409 @@ function Index() {
           to { transform: translateX(-50%); }
         }
       `}</style>
+
+      <ContactDialog
+        open={contactOpen}
+        onOpenChange={setContactOpen}
+        prefillService={contactPrefill}
+      />
     </main>
+  );
+}
+
+/* -------------------- Interactive estimator -------------------- */
+
+const ESTIMATOR_SERVICES = [
+  { id: "car", label: "Car", base: 180, hours: 3 },
+  { id: "moto", label: "Motorcycle", base: 120, hours: 2 },
+  { id: "boat", label: "Boat", base: 320, hours: 5 },
+  { id: "atv", label: "ATV", base: 140, hours: 2 },
+  { id: "semi", label: "Semi truck", base: 450, hours: 6 },
+  { id: "lawn", label: "Lawncare", base: 75, hours: 1 },
+  { id: "wash", label: "Pressure wash", base: 220, hours: 3 },
+  { id: "window", label: "Window cleaning", base: 140, hours: 2 },
+  { id: "paint", label: "Painting", base: 600, hours: 8 },
+  { id: "remodel", label: "Remodeling", base: 1200, hours: 16 },
+] as const;
+
+type EstimatorService = (typeof ESTIMATOR_SERVICES)[number];
+
+const ESTIMATOR_PACKAGES = [
+  { id: "essential", label: "Essential", mult: 1, desc: "Quick refresh, exterior focus." },
+  { id: "signature", label: "Signature", mult: 1.6, desc: "Inside + out, dressing, sealant." },
+  { id: "showroom", label: "Showroom", mult: 2.4, desc: "Paint correction & full restoration." },
+] as const;
+
+function Estimator({ onRequest }: { onRequest: (prefill: string) => void }) {
+  const [service, setService] = useState<EstimatorService>(ESTIMATOR_SERVICES[0]);
+  const [pkg, setPkg] = useState<(typeof ESTIMATOR_PACKAGES)[number]>(ESTIMATOR_PACKAGES[1]);
+  const [mobile, setMobile] = useState(true);
+
+  const { price, hours } = useMemo(() => {
+    const mobileFee = mobile ? 25 : 0;
+    const low = Math.round((service.base * pkg.mult + mobileFee) / 5) * 5;
+    const high = Math.round((low * 1.35) / 5) * 5;
+    return {
+      price: `$${low}–$${high}`,
+      hours: `${Math.max(1, Math.round(service.hours * pkg.mult * 0.85))}–${Math.round(service.hours * pkg.mult * 1.2)} hrs`,
+    };
+  }, [service, pkg, mobile]);
+
+  return (
+    <section id="estimate" className="relative z-10 border-t border-foreground/10 bg-foreground/[0.02]">
+      <div className="mx-auto max-w-[1400px] px-6 py-24 lg:px-10">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <div className="mb-4 font-mono text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
+              [ 05 / Build a Ballpark ]
+            </div>
+            <h2
+              className="text-[clamp(2rem,4.5vw,3.5rem)] font-normal leading-[0.95] tracking-[-0.02em]"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
+              Price it out in <span className="italic text-primary">10 seconds.</span>
+            </h2>
+            <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
+              Pick what you need, choose a package, see a ballpark on the spot. Final quote comes
+              from a real human after we look at the job.
+            </p>
+          </div>
+
+          <div className="rounded-sm border border-foreground/10 bg-background p-6 lg:col-span-8 lg:p-10">
+            <div className="mb-6 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+              01 — What needs doing?
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {ESTIMATOR_SERVICES.map((s) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => setService(s)}
+                  className={`cursor-pointer rounded-full border px-4 py-2 text-xs transition-colors ${
+                    s.id === service.id
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-foreground/15 text-muted-foreground hover:border-foreground/40 hover:text-foreground"
+                  }`}
+                >
+                  {s.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="mt-8 mb-4 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+              02 — Pick your package
+            </div>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              {ESTIMATOR_PACKAGES.map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => setPkg(p)}
+                  className={`cursor-pointer rounded-sm border p-4 text-left transition-colors ${
+                    p.id === pkg.id
+                      ? "border-primary bg-primary/5"
+                      : "border-foreground/15 hover:border-foreground/40"
+                  }`}
+                >
+                  <div className="text-sm font-semibold text-foreground" style={{ fontFamily: "var(--font-display)" }}>
+                    {p.label}
+                  </div>
+                  <div className="mt-1 text-xs text-muted-foreground">{p.desc}</div>
+                </button>
+              ))}
+            </div>
+
+            <label className="mt-6 flex cursor-pointer items-center gap-3 text-sm text-muted-foreground">
+              <input
+                type="checkbox"
+                checked={mobile}
+                onChange={(e) => setMobile(e.target.checked)}
+                className="h-4 w-4 cursor-pointer accent-[color:var(--color-primary)]"
+              />
+              Come to me (mobile service · +$25)
+            </label>
+
+            <div className="mt-8 flex flex-col gap-6 border-t border-foreground/10 pt-6 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                  Ballpark
+                </div>
+                <div className="mt-1 flex items-baseline gap-3">
+                  <span className="text-4xl text-foreground" style={{ fontFamily: "var(--font-display)" }}>
+                    {price}
+                  </span>
+                  <span className="text-xs text-muted-foreground">· {hours}</span>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  onRequest(`${service.label} — ${pkg.label}${mobile ? " (mobile)" : ""} · ${price}`)
+                }
+                className="inline-flex cursor-pointer items-center gap-3 self-start rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 sm:self-auto"
+              >
+                Lock in this estimate
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* -------------------- Contact dialog -------------------- */
+
+const CONTACT_METHODS = [
+  { id: "text", label: "Text" },
+  { id: "call", label: "Call" },
+  { id: "email", label: "Email" },
+] as const;
+
+type ContactMethod = (typeof CONTACT_METHODS)[number]["id"];
+
+const contactSchema = z
+  .object({
+    name: z.string().trim().min(1, "Name is required").max(100),
+    method: z.enum(["text", "call", "email"]),
+    phone: z.string().trim().max(40).optional().or(z.literal("")),
+    email: z.string().trim().max(255).optional().or(z.literal("")),
+    service: z.string().trim().max(200).optional().or(z.literal("")),
+    message: z.string().trim().max(1000).optional().or(z.literal("")),
+    consentSms: z.boolean().optional(),
+    consentCall: z.boolean().optional(),
+  })
+  .superRefine((v, ctx) => {
+    if (v.method === "text" || v.method === "call") {
+      if (!v.phone || v.phone.length < 7) {
+        ctx.addIssue({ code: "custom", path: ["phone"], message: "Phone is required" });
+      }
+      if (v.method === "text" && !v.consentSms) {
+        ctx.addIssue({ code: "custom", path: ["consentSms"], message: "SMS consent required" });
+      }
+      if (v.method === "call" && !v.consentCall) {
+        ctx.addIssue({ code: "custom", path: ["consentCall"], message: "Call consent required" });
+      }
+    }
+    if (v.method === "email") {
+      if (!v.email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)) {
+        ctx.addIssue({ code: "custom", path: ["email"], message: "Valid email required" });
+      }
+    }
+  });
+
+function ContactDialog({
+  open,
+  onOpenChange,
+  prefillService,
+}: {
+  open: boolean;
+  onOpenChange: (v: boolean) => void;
+  prefillService: string;
+}) {
+  const [method, setMethod] = useState<ContactMethod>("text");
+  const [submitted, setSubmitted] = useState(false);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+    const data = {
+      name: String(fd.get("name") ?? ""),
+      method,
+      phone: String(fd.get("phone") ?? ""),
+      email: String(fd.get("email") ?? ""),
+      service: String(fd.get("service") ?? ""),
+      message: String(fd.get("message") ?? ""),
+      consentSms: fd.get("consentSms") === "on",
+      consentCall: fd.get("consentCall") === "on",
+    };
+    const parsed = contactSchema.safeParse(data);
+    if (!parsed.success) {
+      const errs: Record<string, string> = {};
+      for (const issue of parsed.error.issues) {
+        errs[String(issue.path[0])] = issue.message;
+      }
+      setErrors(errs);
+      return;
+    }
+    setErrors({});
+    setSubmitted(true);
+  };
+
+  const close = (v: boolean) => {
+    onOpenChange(v);
+    if (!v) {
+      setTimeout(() => {
+        setSubmitted(false);
+        setErrors({});
+        setMethod("text");
+      }, 200);
+    }
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={close}>
+      <DialogContent className="max-w-lg border-foreground/10 bg-background text-foreground">
+        <DialogHeader>
+          <DialogTitle style={{ fontFamily: "var(--font-display)" }} className="text-2xl">
+            {submitted ? "We got it." : "Start a request"}
+          </DialogTitle>
+          <DialogDescription className="text-muted-foreground">
+            {submitted
+              ? "Thanks — the crew will reach out shortly to confirm."
+              : "Tell us how to reach you. We answer fast."}
+          </DialogDescription>
+        </DialogHeader>
+
+        {submitted ? (
+          <div className="mt-2 flex justify-end">
+            <button
+              type="button"
+              onClick={() => close(false)}
+              className="cursor-pointer rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground"
+            >
+              Done
+            </button>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <label className="mb-1 block font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                Your name
+              </label>
+              <input
+                name="name"
+                maxLength={100}
+                className="w-full rounded-sm border border-foreground/15 bg-transparent px-3 py-2 text-sm outline-none focus:border-primary"
+              />
+              {errors.name && <p className="mt-1 text-xs text-destructive">{errors.name}</p>}
+            </div>
+
+            <div>
+              <div className="mb-1 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                Preferred contact
+              </div>
+              <div className="flex gap-2">
+                {CONTACT_METHODS.map((m) => (
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() => setMethod(m.id)}
+                    className={`flex-1 cursor-pointer rounded-full border px-4 py-2 text-xs transition-colors ${
+                      m.id === method
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "border-foreground/15 text-muted-foreground hover:border-foreground/40 hover:text-foreground"
+                    }`}
+                  >
+                    {m.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {(method === "text" || method === "call") && (
+              <div>
+                <label className="mb-1 block font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                  Phone
+                </label>
+                <input
+                  name="phone"
+                  type="tel"
+                  maxLength={40}
+                  className="w-full rounded-sm border border-foreground/15 bg-transparent px-3 py-2 text-sm outline-none focus:border-primary"
+                />
+                {errors.phone && <p className="mt-1 text-xs text-destructive">{errors.phone}</p>}
+              </div>
+            )}
+
+            {method === "email" && (
+              <div>
+                <label className="mb-1 block font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                  Email
+                </label>
+                <input
+                  name="email"
+                  type="email"
+                  maxLength={255}
+                  className="w-full rounded-sm border border-foreground/15 bg-transparent px-3 py-2 text-sm outline-none focus:border-primary"
+                />
+                {errors.email && <p className="mt-1 text-xs text-destructive">{errors.email}</p>}
+              </div>
+            )}
+
+            <div>
+              <label className="mb-1 block font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                Service interested in
+              </label>
+              <input
+                name="service"
+                defaultValue={prefillService}
+                maxLength={200}
+                placeholder="e.g. Detail — Signature"
+                className="w-full rounded-sm border border-foreground/15 bg-transparent px-3 py-2 text-sm outline-none focus:border-primary"
+              />
+            </div>
+
+            <div>
+              <label className="mb-1 block font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                Notes (optional)
+              </label>
+              <textarea
+                name="message"
+                rows={3}
+                maxLength={1000}
+                className="w-full rounded-sm border border-foreground/15 bg-transparent px-3 py-2 text-sm outline-none focus:border-primary"
+              />
+            </div>
+
+            {method === "text" && (
+              <label className="flex items-start gap-2 text-xs text-muted-foreground">
+                <input
+                  type="checkbox"
+                  name="consentSms"
+                  className="mt-0.5 h-4 w-4 cursor-pointer accent-[color:var(--color-primary)]"
+                />
+                <span>
+                  I agree to receive SMS text messages from S&amp;M Enterprises at the phone number
+                  provided. Message and data rates may apply. Message frequency varies. Reply STOP to
+                  opt out, HELP for help. Consent is not a condition of purchase.
+                </span>
+              </label>
+            )}
+            {errors.consentSms && (
+              <p className="-mt-2 text-xs text-destructive">{errors.consentSms}</p>
+            )}
+
+            {method === "call" && (
+              <label className="flex items-start gap-2 text-xs text-muted-foreground">
+                <input
+                  type="checkbox"
+                  name="consentCall"
+                  className="mt-0.5 h-4 w-4 cursor-pointer accent-[color:var(--color-primary)]"
+                />
+                <span>
+                  I authorize S&amp;M Enterprises to contact me by phone at the number provided,
+                  including via automated dialing or pre-recorded message, regarding my request.
+                  Standard call rates may apply. Consent is not a condition of purchase.
+                </span>
+              </label>
+            )}
+            {errors.consentCall && (
+              <p className="-mt-2 text-xs text-destructive">{errors.consentCall}</p>
+            )}
+
+            <button
+              type="submit"
+              className="mt-2 inline-flex w-full cursor-pointer items-center justify-center gap-3 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
+            >
+              Send request
+              <span>→</span>
+            </button>
+          </form>
+        )}
+      </DialogContent>
+    </Dialog>
   );
 }
