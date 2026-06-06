@@ -425,8 +425,8 @@ function Index() {
               {[
                 { n: "06", t: "Lawncare", d: "Cuts, edges, cleanups — yard kept sharp on schedule.", img: svcLawn },
                 { n: "07", t: "Pressure Washing", d: "Driveways, decks, siding, fleets. Power without damage.", img: svcWash },
-                { n: "08", t: "Window Cleaning", d: "Streak-free inside and out, residential & storefront.", img: svcRemodel },
-                { n: "09", t: "Painting", d: "Interior & exterior, prep done right, lines kept clean.", img: svcRemodel },
+                { n: "08", t: "Window Cleaning", d: "Streak-free inside and out, residential & storefront.", img: svcWindow },
+                { n: "09", t: "Painting", d: "Interior & exterior, prep done right, lines kept clean.", img: svcPaint },
                 { n: "10", t: "Home Remodeling", d: "Updates, repairs, and full refreshes for your space.", img: svcRemodel },
                 { n: "11", t: "Tires", d: "We sell tires too — mounted and ready, ask for sizes.", img: svcTires },
               ].map((s) => (
