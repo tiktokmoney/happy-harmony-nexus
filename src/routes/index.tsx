@@ -535,6 +535,9 @@ function Index() {
         </div>
       </section>
 
+      {/* Interactive estimator */}
+      <Estimator onRequest={(prefill) => openContact(prefill)} />
+
       {/* CTA / contact */}
       <section id="book" className="relative z-10 border-t border-foreground/10">
         <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-12 px-6 py-24 lg:grid-cols-12 lg:px-10">
