@@ -1,4 +1,14 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useMemo, useState } from "react";
+import { z } from "zod";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
+import { toast } from "sonner";
 import heroAsset from "@/assets/hero-car.png.asset.json";
 import svcBoat from "@/assets/svc-boat.jpg";
 import svcMoto from "@/assets/svc-moto.jpg";
@@ -6,6 +16,10 @@ import svcLawn from "@/assets/svc-lawn.jpg";
 import svcWash from "@/assets/svc-wash.jpg";
 import svcRemodel from "@/assets/svc-remodel.jpg";
 import svcTires from "@/assets/svc-tires.jpg";
+import svcAtv from "@/assets/svc-atv.jpg";
+import svcSemi from "@/assets/svc-semi.jpg";
+import svcWindow from "@/assets/svc-window.jpg";
+import svcPaint from "@/assets/svc-paint.jpg";
 import ba1Before from "@/assets/ba1-before.jpg";
 import ba1After from "@/assets/ba1-after.jpg";
 import ba2Before from "@/assets/ba2-before.jpg";
