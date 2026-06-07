@@ -574,24 +574,15 @@ function Index() {
 
           <div className="lg:col-span-5">
             <div className="rounded-sm border border-foreground/10 bg-foreground/[0.03] p-8">
-              <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Studio</div>
-              <div className="mt-2 text-xl" style={{ fontFamily: "var(--font-display)" }}>
-                S&amp;M Enterprises
-              </div>
-              <div className="mt-4 space-y-3 text-sm text-muted-foreground">
-                <div>612 Lee St SW<br />Atlanta, GA 30310</div>
-                <div className="h-px bg-foreground/10" />
-                <div>
-                  <div className="font-mono text-[10px] uppercase tracking-widest">Hours</div>
-                  <div className="mt-1 text-foreground">Mon — Sun · 08:00 — 20:00</div>
-                  <div>By appointment</div>
+              <div className="mb-6">
+                <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                  Contact form
                 </div>
-                <div className="h-px bg-foreground/10" />
-                <div>
-                  <div className="font-mono text-[10px] uppercase tracking-widest">Service area</div>
-                  <div className="mt-1 text-foreground">Atlanta metro · mobile to your driveway</div>
+                <div className="mt-2 text-xl" style={{ fontFamily: "var(--font-display)" }}>
+                  Start a request
                 </div>
               </div>
+              <ContactForm prefillService="" />
             </div>
           </div>
         </div>
