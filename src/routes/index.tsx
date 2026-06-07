@@ -1001,9 +1001,6 @@ function ContactForm({ prefillService }: { prefillService: string }) {
               Send request
               <span>→</span>
             </button>
-          </form>
-        )}
-      </DialogContent>
-    </Dialog>
+    </form>
   );
 }
