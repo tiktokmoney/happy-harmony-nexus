@@ -803,6 +803,29 @@ function ContactDialog({
   onOpenChange: (v: boolean) => void;
   prefillService: string;
 }) {
+  const [resetKey, setResetKey] = useState(0);
+  const close = (v: boolean) => {
+    onOpenChange(v);
+    if (!v) setTimeout(() => setResetKey((k) => k + 1), 200);
+  };
+  return (
+    <Dialog open={open} onOpenChange={close}>
+      <DialogContent className="max-w-lg border-foreground/10 bg-background text-foreground">
+        <DialogHeader>
+          <DialogTitle style={{ fontFamily: "var(--font-display)" }} className="text-2xl">
+            Start a request
+          </DialogTitle>
+          <DialogDescription className="text-muted-foreground">
+            Tell us how to reach you. We answer fast.
+          </DialogDescription>
+        </DialogHeader>
+        <ContactForm key={resetKey} prefillService={prefillService} />
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function ContactForm({ prefillService }: { prefillService: string }) {
   const [method, setMethod] = useState<ContactMethod>("text");
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -833,43 +856,19 @@ function ContactDialog({
     setSubmitted(true);
   };
 
-  const close = (v: boolean) => {
-    onOpenChange(v);
-    if (!v) {
-      setTimeout(() => {
-        setSubmitted(false);
-        setErrors({});
-        setMethod("text");
-      }, 200);
-    }
-  };
+  if (submitted) {
+    return (
+      <div className="rounded-sm border border-foreground/10 bg-foreground/[0.03] p-6 text-sm text-muted-foreground">
+        <div className="text-foreground" style={{ fontFamily: "var(--font-display)", fontSize: "1.25rem" }}>
+          We got it.
+        </div>
+        <p className="mt-2">Thanks — the crew will reach out shortly to confirm.</p>
+      </div>
+    );
+  }
 
   return (
-    <Dialog open={open} onOpenChange={close}>
-      <DialogContent className="max-w-lg border-foreground/10 bg-background text-foreground">
-        <DialogHeader>
-          <DialogTitle style={{ fontFamily: "var(--font-display)" }} className="text-2xl">
-            {submitted ? "We got it." : "Start a request"}
-          </DialogTitle>
-          <DialogDescription className="text-muted-foreground">
-            {submitted
-              ? "Thanks — the crew will reach out shortly to confirm."
-              : "Tell us how to reach you. We answer fast."}
-          </DialogDescription>
-        </DialogHeader>
-
-        {submitted ? (
-          <div className="mt-2 flex justify-end">
-            <button
-              type="button"
-              onClick={() => close(false)}
-              className="cursor-pointer rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground"
-            >
-              Done
-            </button>
-          </div>
-        ) : (
-          <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label className="mb-1 block font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
                 Your name
