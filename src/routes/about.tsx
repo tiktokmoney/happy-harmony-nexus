@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { SiteHeader } from "@/components/site-header";
 import aboutCrew from "@/assets/about-crew.jpg";
 
 export const Route = createFileRoute("/about")({
@@ -24,15 +25,7 @@ export const Route = createFileRoute("/about")({
 function AboutPage() {
   return (
     <main className="min-h-screen bg-background text-foreground" style={{ fontFamily: "var(--font-sans)" }}>
-      <header className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-6 lg:px-10">
-        <Link to="/" className="text-sm font-semibold tracking-wide">S&amp;M Enterprises</Link>
-        <nav className="flex items-center gap-6 text-sm text-muted-foreground">
-          <Link to="/" className="hover:text-foreground">Home</Link>
-          <Link to="/services" className="hover:text-foreground">Services</Link>
-          <Link to="/about" className="text-foreground">About</Link>
-          <Link to="/contact" className="hover:text-foreground">Contact</Link>
-        </nav>
-      </header>
+      <SiteHeader />
 
       <section className="mx-auto max-w-[1100px] px-6 pt-10 pb-20 lg:px-10">
         <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
