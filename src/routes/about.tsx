@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import aboutCrew from "@/assets/about-crew.jpg";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -40,6 +41,17 @@ function AboutPage() {
         <h1 className="mt-3 max-w-3xl text-4xl md:text-6xl" style={{ fontFamily: "var(--font-display)" }}>
           A local crew that <span className="italic text-primary">actually shows up.</span>
         </h1>
+
+        <div className="mt-10 overflow-hidden rounded-sm border border-foreground/10">
+          <img
+            src={aboutCrew}
+            alt="The S&M Enterprises crew in Atlanta"
+            width={1024}
+            height={1024}
+            loading="lazy"
+            className="h-[360px] w-full object-cover md:h-[460px]"
+          />
+        </div>
 
         <div className="mt-10 grid gap-10 md:grid-cols-2">
           <div className="space-y-4 text-sm text-muted-foreground">
