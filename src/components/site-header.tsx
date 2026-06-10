@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 
 const NAV = [
+  { label: "Home", to: "/" as const },
   { label: "Services", to: "/services" as const },
   { label: "About", to: "/about" as const },
   { label: "Contact", to: "/contact" as const },
@@ -56,10 +57,13 @@ export function SiteHeader({
           <Link
             key={l.label}
             to={l.to}
+            activeOptions={{ exact: true }}
             activeProps={{ className: "text-foreground" }}
             className="group relative transition-colors hover:text-foreground"
           >
-            <span className="mr-2 font-mono text-[10px] text-foreground/40">0{i + 1}</span>
+            <span className="mr-2 font-mono text-[10px] text-foreground/40">
+              0{i + 1}
+            </span>
             {l.label}
           </Link>
         ))}
