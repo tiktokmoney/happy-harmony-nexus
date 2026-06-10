@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { z } from "zod";
+import { SiteHeader } from "@/components/site-header";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -57,15 +58,7 @@ const schema = z
 function ContactPage() {
   return (
     <main className="min-h-screen bg-background text-foreground" style={{ fontFamily: "var(--font-sans)" }}>
-      <header className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-6 lg:px-10">
-        <Link to="/" className="text-sm font-semibold tracking-wide">S&amp;M Enterprises</Link>
-        <nav className="flex items-center gap-6 text-sm text-muted-foreground">
-          <Link to="/" className="hover:text-foreground">Home</Link>
-          <Link to="/services" className="hover:text-foreground">Services</Link>
-          <Link to="/about" className="hover:text-foreground">About</Link>
-          <Link to="/contact" className="text-foreground">Contact</Link>
-        </nav>
-      </header>
+      <SiteHeader />
 
       <section className="mx-auto grid max-w-[1200px] gap-12 px-6 pt-10 pb-20 lg:grid-cols-2 lg:px-10">
         <div>
