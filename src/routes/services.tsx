@@ -1,4 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import svcDetail from "@/assets/svc-detail.jpg";
+import svcLawn from "@/assets/svc-lawn.jpg";
+import svcGutter from "@/assets/svc-gutter.jpg";
+import svcTree from "@/assets/svc-tree.jpg";
+import svcWash from "@/assets/svc-wash.jpg";
+import svcPaint from "@/assets/svc-paint.jpg";
+import svcRemodel from "@/assets/svc-remodel.jpg";
+import svcWindow from "@/assets/svc-window.jpg";
+import svcTires from "@/assets/svc-tires.jpg";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -23,6 +32,7 @@ export const Route = createFileRoute("/services")({
 const services = [
   {
     name: "Mobile auto detail",
+    image: svcDetail,
     blurb:
       "We come to you, or you bring it to us at the bank parking lot. Price depends on size and condition of the vehicle — we'll quote on sight.",
     details: [
@@ -34,42 +44,50 @@ const services = [
   },
   {
     name: "Lawncare",
+    image: svcLawn,
     blurb: "Cut, edge, trim, blow — weekly, biweekly, or one-time cleanups.",
     details: ["Mowing & edging", "Hedge trimming", "Leaf cleanup", "Seasonal cleanups"],
   },
   {
     name: "Gutter cleaning",
+    image: svcGutter,
     blurb: "Clear the gutters, flush the downspouts, bag the debris.",
     details: ["Single & two-story", "Downspout flush", "Debris haul-off"],
   },
   {
     name: "Small tree work",
+    image: svcTree,
     blurb:
       "Limb trimming, small tree removal, and brush clearing — within the size the local permit allows.",
     details: ["Limbing & pruning", "Small tree removal", "Brush clearing"],
   },
   {
     name: "Pressure washing",
+    image: svcWash,
     blurb: "Driveways, walkways, siding, decks, fences — back to clean.",
     details: ["Driveways", "Siding", "Decks & fences", "Patios"],
   },
   {
     name: "Painting",
+    image: svcPaint,
     blurb: "Interior and exterior repaints, touch-ups, and small accent work.",
     details: ["Interior rooms", "Exterior trim & siding", "Touch-ups"],
   },
   {
     name: "Remodeling",
+    image: svcRemodel,
     blurb: "Small remodels, repairs, and handyman jobs around the house.",
     details: ["Small remodels", "Repairs", "Handyman"],
   },
   {
     name: "Window cleaning",
+    image: svcWindow,
     blurb: "Streak-free in & out for residential and small commercial.",
     details: ["Interior & exterior", "Screens wiped", "Tracks cleared"],
   },
   {
     name: "Tire service",
+    image: svcTires,
     blurb: "Mounts, swaps, and on-site help when you need it.",
     details: ["Mount & balance", "Rotations", "Spare swaps"],
   },
@@ -103,6 +121,16 @@ function ServicesPage() {
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {services.map((s) => (
             <div key={s.name} className="rounded-sm border border-foreground/10 bg-foreground/[0.02] p-6">
+              <div className="-m-6 mb-6 overflow-hidden rounded-t-sm">
+                <img
+                  src={s.image}
+                  alt={s.name}
+                  width={1024}
+                  height={1024}
+                  loading="lazy"
+                  className="h-48 w-full object-cover"
+                />
+              </div>
               <div className="text-xl text-foreground" style={{ fontFamily: "var(--font-display)" }}>
                 {s.name}
               </div>
