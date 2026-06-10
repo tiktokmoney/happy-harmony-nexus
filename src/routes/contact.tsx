@@ -1,0 +1,286 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
+import { z } from "zod";
+
+export const Route = createFileRoute("/contact")({
+  head: () => ({
+    meta: [
+      { title: "Contact — S&M Enterprises" },
+      {
+        name: "description",
+        content:
+          "Text, call, or email S&M Enterprises in Atlanta. Mobile detailing, lawncare, gutters, painting and more.",
+      },
+      { property: "og:title", content: "Contact — S&M Enterprises" },
+      {
+        property: "og:description",
+        content: "Reach the crew — text, call, or email. Atlanta, GA.",
+      },
+    ],
+  }),
+  component: ContactPage,
+});
+
+const CONTACT_METHODS = [
+  { id: "text", label: "Text" },
+  { id: "call", label: "Call" },
+  { id: "email", label: "Email" },
+] as const;
+type ContactMethod = (typeof CONTACT_METHODS)[number]["id"];
+
+const schema = z
+  .object({
+    name: z.string().trim().min(1, "Name is required").max(100),
+    method: z.enum(["text", "call", "email"]),
+    phone: z.string().trim().max(40).optional().or(z.literal("")),
+    email: z.string().trim().max(255).optional().or(z.literal("")),
+    service: z.string().trim().max(200).optional().or(z.literal("")),
+    message: z.string().trim().max(1000).optional().or(z.literal("")),
+    consentSms: z.boolean().optional(),
+    consentCall: z.boolean().optional(),
+  })
+  .superRefine((v, ctx) => {
+    if (v.method === "text" || v.method === "call") {
+      if (!v.phone || v.phone.length < 7)
+        ctx.addIssue({ code: "custom", path: ["phone"], message: "Phone is required" });
+      if (v.method === "text" && !v.consentSms)
+        ctx.addIssue({ code: "custom", path: ["consentSms"], message: "SMS consent required" });
+      if (v.method === "call" && !v.consentCall)
+        ctx.addIssue({ code: "custom", path: ["consentCall"], message: "Call consent required" });
+    }
+    if (v.method === "email") {
+      if (!v.email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email))
+        ctx.addIssue({ code: "custom", path: ["email"], message: "Valid email required" });
+    }
+  });
+
+function ContactPage() {
+  return (
+    <main className="min-h-screen bg-background text-foreground" style={{ fontFamily: "var(--font-sans)" }}>
+      <header className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-6 lg:px-10">
+        <Link to="/" className="text-sm font-semibold tracking-wide">S&amp;M Enterprises</Link>
+        <nav className="flex items-center gap-6 text-sm text-muted-foreground">
+          <Link to="/" className="hover:text-foreground">Home</Link>
+          <Link to="/services" className="hover:text-foreground">Services</Link>
+          <Link to="/about" className="hover:text-foreground">About</Link>
+          <Link to="/contact" className="text-foreground">Contact</Link>
+        </nav>
+      </header>
+
+      <section className="mx-auto grid max-w-[1200px] gap-12 px-6 pt-10 pb-20 lg:grid-cols-2 lg:px-10">
+        <div>
+          <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
+            Get in touch
+          </div>
+          <h1 className="mt-3 text-4xl md:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
+            Text, call, or <span className="italic text-primary">email the crew.</span>
+          </h1>
+          <p className="mt-4 max-w-md text-sm text-muted-foreground">
+            Tell us what you need and when. We'll come back with a time and a number.
+          </p>
+
+          <div className="mt-10 space-y-6">
+            <div className="rounded-sm border border-foreground/10 bg-foreground/[0.02] p-6">
+              <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                Studio
+              </div>
+              <div className="mt-2 text-base text-foreground">612 Lee St SW</div>
+              <div className="text-base text-foreground">Atlanta, GA 30310</div>
+            </div>
+            <div className="rounded-sm border border-foreground/10 bg-foreground/[0.02] p-6">
+              <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                Hours
+              </div>
+              <div className="mt-2 text-sm text-foreground">Mon–Fri · 10am – 7pm</div>
+              <div className="text-sm text-foreground">Sat–Sun · 12pm – 8pm (by appt)</div>
+              <p className="mt-2 text-xs text-muted-foreground">
+                Spring/summer until 8pm. Fall/winter wraps at 7. 8pm by appointment only.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <ContactForm />
+      </section>
+    </main>
+  );
+}
+
+function ContactForm() {
+  const [method, setMethod] = useState<ContactMethod>("text");
+  const [submitted, setSubmitted] = useState(false);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+    const data = {
+      name: String(fd.get("name") ?? ""),
+      method,
+      phone: String(fd.get("phone") ?? ""),
+      email: String(fd.get("email") ?? ""),
+      service: String(fd.get("service") ?? ""),
+      message: String(fd.get("message") ?? ""),
+      consentSms: fd.get("consentSms") === "on",
+      consentCall: fd.get("consentCall") === "on",
+    };
+    const parsed = schema.safeParse(data);
+    if (!parsed.success) {
+      const errs: Record<string, string> = {};
+      for (const issue of parsed.error.issues) errs[String(issue.path[0])] = issue.message;
+      setErrors(errs);
+      return;
+    }
+    setErrors({});
+    setSubmitted(true);
+  };
+
+  if (submitted) {
+    return (
+      <div className="rounded-sm border border-foreground/10 bg-foreground/[0.03] p-8">
+        <div className="text-2xl text-foreground" style={{ fontFamily: "var(--font-display)" }}>
+          We got it.
+        </div>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Thanks — the crew will reach out shortly to confirm.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <form
+      onSubmit={handleSubmit}
+      className="space-y-4 rounded-sm border border-foreground/10 bg-foreground/[0.02] p-6 md:p-8"
+    >
+      <div>
+        <label className="mb-1 block font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+          Your name
+        </label>
+        <input
+          name="name"
+          maxLength={100}
+          className="w-full rounded-sm border border-foreground/15 bg-transparent px-3 py-2 text-sm outline-none focus:border-primary"
+        />
+        {errors.name && <p className="mt-1 text-xs text-destructive">{errors.name}</p>}
+      </div>
+
+      <div>
+        <div className="mb-1 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+          Preferred contact
+        </div>
+        <div className="flex gap-2">
+          {CONTACT_METHODS.map((m) => (
+            <button
+              key={m.id}
+              type="button"
+              onClick={() => setMethod(m.id)}
+              className={`flex-1 cursor-pointer rounded-full border px-4 py-2 text-xs transition-colors ${
+                m.id === method
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-foreground/15 text-muted-foreground hover:border-foreground/40 hover:text-foreground"
+              }`}
+            >
+              {m.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {(method === "text" || method === "call") && (
+        <div>
+          <label className="mb-1 block font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+            Phone
+          </label>
+          <input
+            name="phone"
+            type="tel"
+            maxLength={40}
+            className="w-full rounded-sm border border-foreground/15 bg-transparent px-3 py-2 text-sm outline-none focus:border-primary"
+          />
+          {errors.phone && <p className="mt-1 text-xs text-destructive">{errors.phone}</p>}
+        </div>
+      )}
+
+      {method === "email" && (
+        <div>
+          <label className="mb-1 block font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+            Email
+          </label>
+          <input
+            name="email"
+            type="email"
+            maxLength={255}
+            className="w-full rounded-sm border border-foreground/15 bg-transparent px-3 py-2 text-sm outline-none focus:border-primary"
+          />
+          {errors.email && <p className="mt-1 text-xs text-destructive">{errors.email}</p>}
+        </div>
+      )}
+
+      <div>
+        <label className="mb-1 block font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+          Service interested in
+        </label>
+        <input
+          name="service"
+          maxLength={200}
+          placeholder="e.g. Mobile detail — SUV"
+          className="w-full rounded-sm border border-foreground/15 bg-transparent px-3 py-2 text-sm outline-none focus:border-primary"
+        />
+      </div>
+
+      <div>
+        <label className="mb-1 block font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+          Notes (optional)
+        </label>
+        <textarea
+          name="message"
+          rows={4}
+          maxLength={1000}
+          className="w-full rounded-sm border border-foreground/15 bg-transparent px-3 py-2 text-sm outline-none focus:border-primary"
+        />
+      </div>
+
+      {method === "text" && (
+        <label className="flex items-start gap-2 text-xs text-muted-foreground">
+          <input
+            type="checkbox"
+            name="consentSms"
+            className="mt-0.5 h-4 w-4 cursor-pointer accent-[color:var(--color-primary)]"
+          />
+          <span>
+            I agree to receive SMS text messages from S&amp;M Enterprises at the phone number
+            provided. Message and data rates may apply. Message frequency varies. Reply STOP to
+            opt out, HELP for help. Consent is not a condition of purchase.
+          </span>
+        </label>
+      )}
+      {errors.consentSms && <p className="-mt-2 text-xs text-destructive">{errors.consentSms}</p>}
+
+      {method === "call" && (
+        <label className="flex items-start gap-2 text-xs text-muted-foreground">
+          <input
+            type="checkbox"
+            name="consentCall"
+            className="mt-0.5 h-4 w-4 cursor-pointer accent-[color:var(--color-primary)]"
+          />
+          <span>
+            I authorize S&amp;M Enterprises to contact me by phone at the number provided,
+            including via automated dialing or pre-recorded message, regarding my request.
+            Standard call rates may apply. Consent is not a condition of purchase.
+          </span>
+        </label>
+      )}
+      {errors.consentCall && (
+        <p className="-mt-2 text-xs text-destructive">{errors.consentCall}</p>
+      )}
+
+      <button
+        type="submit"
+        className="mt-2 inline-flex w-full cursor-pointer items-center justify-center gap-3 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
+      >
+        Send request <span>→</span>
+      </button>
+    </form>
+  );
+}
