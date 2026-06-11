@@ -95,6 +95,118 @@ function ContactPage() {
 
         <ContactForm />
       </section>
+
+      {/* What to expect */}
+      <section className="mx-auto max-w-[1200px] px-6 pb-20 lg:px-10">
+        <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
+          What happens next
+        </div>
+        <h2
+          className="mt-3 max-w-2xl text-3xl md:text-4xl"
+          style={{ fontFamily: "var(--font-display)" }}
+        >
+          After you hit send, <span className="italic text-primary">here's the deal.</span>
+        </h2>
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {[
+            { n: "01", t: "We reach back fast", b: "Texts and calls during business hours usually inside the hour. Emails by end of day." },
+            { n: "02", t: "Quick scope chat", b: "A couple questions about the vehicle or property so the quote is real, not a guess." },
+            { n: "03", t: "Time on the calendar", b: "Pick a slot that works — mobile to you or meet at the lot. Confirmation comes by text." },
+          ].map((s) => (
+            <div key={s.n} className="rounded-sm border border-foreground/10 bg-foreground/[0.02] p-6">
+              <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                Step {s.n}
+              </div>
+              <div
+                className="mt-3 text-lg text-foreground"
+                style={{ fontFamily: "var(--font-display)" }}
+              >
+                {s.t}
+              </div>
+              <p className="mt-2 text-sm text-muted-foreground">{s.b}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Service area */}
+      <section className="mx-auto grid max-w-[1200px] gap-10 px-6 pb-20 lg:grid-cols-2 lg:px-10">
+        <div className="overflow-hidden rounded-sm border border-foreground/10">
+          <iframe
+            title="612 Lee St SW, Atlanta GA"
+            src="https://www.google.com/maps?q=612+Lee+St+SW+Atlanta+GA+30310&output=embed"
+            className="h-[360px] w-full"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        </div>
+        <div>
+          <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
+            Where we work
+          </div>
+          <h2
+            className="mt-3 text-3xl md:text-4xl"
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            Atlanta and the <span className="italic text-primary">surrounding metro.</span>
+          </h2>
+          <p className="mt-4 text-sm text-muted-foreground">
+            Studio is at 612 Lee St SW, 30310. We cover most of metro Atlanta same-week. Past
+            about 25 miles we add a small trip fee, always quoted up front.
+          </p>
+          <ul className="mt-6 grid grid-cols-2 gap-2 text-sm text-foreground">
+            {[
+              "West End",
+              "Cascade",
+              "East Atlanta",
+              "Decatur",
+              "Sandy Springs",
+              "East Point",
+              "College Park",
+              "Smyrna",
+            ].map((c) => (
+              <li key={c} className="flex items-center gap-2">
+                <span className="h-px w-3 bg-foreground/30" />
+                {c}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Quick FAQ */}
+      <section className="mx-auto max-w-[1200px] px-6 pb-24 lg:px-10">
+        <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
+          Before you ask
+        </div>
+        <h2
+          className="mt-3 text-3xl md:text-4xl"
+          style={{ fontFamily: "var(--font-display)" }}
+        >
+          The usual <span className="italic text-primary">questions.</span>
+        </h2>
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          {[
+            { q: "Fastest way to reach you?", a: "Text. We monitor the line all day and reply in order." },
+            { q: "Same-day work?", a: "Often, especially Tue–Thu and during the Jan–Feb slow season." },
+            { q: "Payment options?", a: "Cash, card, Zelle, or CashApp. Payment after the job, not before." },
+            { q: "After-hours requests?", a: "Drop the message — we read it first thing next morning and confirm a time." },
+          ].map((f) => (
+            <div
+              key={f.q}
+              className="rounded-sm border border-foreground/10 bg-foreground/[0.02] p-6"
+            >
+              <div
+                className="text-base text-foreground"
+                style={{ fontFamily: "var(--font-display)" }}
+              >
+                {f.q}
+              </div>
+              <p className="mt-2 text-sm text-muted-foreground">{f.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
     </main>
   );
 }

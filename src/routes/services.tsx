@@ -179,6 +179,133 @@ function ServicesPage() {
             ← Back home
           </Link>
         </div>
+
+        {/* How it works */}
+        <div className="mt-24">
+          <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
+            How it works
+          </div>
+          <h2
+            className="mt-3 max-w-2xl text-3xl md:text-4xl"
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            Four steps from <span className="italic text-primary">call to clean.</span>
+          </h2>
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {[
+              { n: "01", title: "Tell us the job", body: "Text, call, or email — share the vehicle or property and what you need done." },
+              { n: "02", title: "Get a quote", body: "We confirm scope and price the same day, most of the time within the hour." },
+              { n: "03", title: "Pick a time", body: "Come to you or meet at the lot. Weekend appointments open until 8pm." },
+              { n: "04", title: "We handle it", body: "Crew shows up on time, does the work, leaves it clean. You inspect before we go." },
+            ].map((s) => (
+              <div key={s.n} className="rounded-sm border border-foreground/10 bg-foreground/[0.02] p-6">
+                <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                  Step {s.n}
+                </div>
+                <div
+                  className="mt-3 text-lg text-foreground"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  {s.title}
+                </div>
+                <p className="mt-2 text-xs text-muted-foreground">{s.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Pricing notes */}
+        <div className="mt-24 grid gap-10 rounded-sm border border-foreground/10 bg-foreground/[0.02] p-8 md:grid-cols-2 md:p-12">
+          <div>
+            <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
+              Pricing
+            </div>
+            <h2
+              className="mt-3 text-3xl"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
+              We quote on the <span className="italic text-primary">real vehicle.</span>
+            </h2>
+            <p className="mt-4 text-sm text-muted-foreground">
+              Mobile detail prices depend on the size of the car and the condition it shows up
+              in. We won't post a one-size price online and then add fees later. Send a couple
+              photos when you reach out and we'll give you a number before we book the slot.
+            </p>
+          </div>
+          <ul className="space-y-3 text-sm text-foreground">
+            {[
+              "No surprise fees — quote is the price",
+              "Mobile-service fee included in detail quote",
+              "Free re-clean on anything we miss",
+              "Cash, card, Zelle, CashApp",
+            ].map((l) => (
+              <li key={l} className="flex items-start gap-3">
+                <span className="mt-2 h-px w-4 bg-primary" />
+                {l}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* FAQ */}
+        <div className="mt-24">
+          <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
+            FAQ
+          </div>
+          <h2
+            className="mt-3 text-3xl md:text-4xl"
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            Good questions, <span className="italic text-primary">straight answers.</span>
+          </h2>
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            {[
+              { q: "Do you really come to my house?", a: "Yes. Detail work, gutter cleaning, lawncare, pressure washing — we bring the gear. Some painting and remodel work needs an estimate visit first." },
+              { q: "What if it rains?", a: "We reschedule detail work to the next dry slot at no charge. Outdoor jobs that depend on dry surfaces (paint, seal) get rebooked the same way." },
+              { q: "Do you do commercial work?", a: "Yes — fleet detailing, property pressure washing, and standing lawncare contracts. Ask for a walk-through." },
+              { q: "How far do you travel?", a: "Atlanta and the surrounding metro. Anything past about 25 miles adds a small trip fee, quoted up front." },
+              { q: "Tree work — what's the limit?", a: "Whatever the local permit allows for the property. We do limbing, small removals, and brush. Big removals we'll refer." },
+              { q: "Slow season?", a: "January and February. Easier to grab a weekday slot, and we still detail down to about 40°F." },
+            ].map((f) => (
+              <div
+                key={f.q}
+                className="rounded-sm border border-foreground/10 bg-foreground/[0.02] p-6"
+              >
+                <div
+                  className="text-base text-foreground"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  {f.q}
+                </div>
+                <p className="mt-2 text-sm text-muted-foreground">{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Final CTA */}
+        <div className="mt-24 rounded-sm border border-foreground/10 bg-foreground p-10 text-background md:p-16">
+          <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-background/60">
+            Ready when you are
+          </div>
+          <h2
+            className="mt-3 max-w-2xl text-3xl md:text-5xl"
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            Let's get a time on the <span className="italic text-primary">calendar.</span>
+          </h2>
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <Link
+              to="/contact"
+              className="inline-flex rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground"
+            >
+              Start a request →
+            </Link>
+            <Link to="/about" className="text-sm text-background/60 hover:text-background">
+              Meet the crew →
+            </Link>
+          </div>
+        </div>
       </section>
     </main>
   );
