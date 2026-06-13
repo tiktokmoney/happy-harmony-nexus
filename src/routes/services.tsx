@@ -284,6 +284,82 @@ function ServicesPage() {
         </div>
 
         {/* Final CTA */}
+        {/* Commercial */}
+        <div className="mt-24 grid gap-10 md:grid-cols-3 md:items-start">
+          <div className="md:col-span-1">
+            <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
+              Commercial
+            </div>
+            <h2
+              className="mt-3 text-3xl"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
+              Standing accounts for <span className="italic text-primary">businesses.</span>
+            </h2>
+            <p className="mt-4 text-sm text-muted-foreground">
+              Weekly lawncare, monthly pressure washing, fleet detailing — one invoice, one
+              point of contact, one crew you actually know by name.
+            </p>
+          </div>
+          <div className="grid gap-4 md:col-span-2 md:grid-cols-2">
+            {[
+              { t: "Property managers", b: "Rotating pressure washing, dumpster pad scrub-downs, parking lot sweeps." },
+              { t: "Small fleets", b: "Detail packages for 3–25 vehicle fleets, after-hours or weekend slots." },
+              { t: "Restaurants & retail", b: "Storefront windows, sidewalk pressure washing, scheduled gutter clearing." },
+              { t: "Realtors", b: "Pre-listing exterior wash, gutter cleaning, and yard tidy in one visit." },
+            ].map((c) => (
+              <div
+                key={c.t}
+                className="rounded-sm border border-foreground/10 bg-foreground/[0.02] p-6"
+              >
+                <div
+                  className="text-base text-foreground"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  {c.t}
+                </div>
+                <p className="mt-2 text-xs text-muted-foreground">{c.b}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Customer notes */}
+        <div className="mt-24">
+          <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
+            Customer notes
+          </div>
+          <h2
+            className="mt-3 text-3xl md:text-4xl"
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            What folks said <span className="italic text-primary">after the job.</span>
+          </h2>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {[
+              { q: "Booked Friday, detailed Saturday. Car looked unreal.", n: "Andre J.", s: "Mobile detail" },
+              { q: "Gutters were packed. They cleared, flushed, and hauled it off in under two hours.", n: "Lena K.", s: "Gutter cleaning" },
+              { q: "Used them for pressure washing and ended up signing a quarterly contract.", n: "Mike R.", s: "Pressure washing" },
+            ].map((t) => (
+              <figure
+                key={t.n}
+                className="rounded-sm border border-foreground/10 bg-foreground/[0.02] p-6"
+              >
+                <blockquote
+                  className="text-base text-foreground"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  &ldquo;{t.q}&rdquo;
+                </blockquote>
+                <figcaption className="mt-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                  <span>— {t.n}</span>
+                  <span>{t.s}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+
         <div className="mt-24 rounded-sm border border-foreground/10 bg-foreground p-10 text-background md:p-16">
           <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-background/60">
             Ready when you are
