@@ -175,6 +175,67 @@ function ContactPage() {
       </section>
 
       {/* Quick FAQ */}
+      {/* Direct lines */}
+      <section className="mx-auto max-w-[1200px] px-6 pb-20 lg:px-10">
+        <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
+          Direct lines
+        </div>
+        <h2
+          className="mt-3 max-w-2xl text-3xl md:text-4xl"
+          style={{ fontFamily: "var(--font-display)" }}
+        >
+          Skip the form. <span className="italic text-primary">Reach us directly.</span>
+        </h2>
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {[
+            { t: "Text", v: "(404) 555-0142", h: "sms:+14045550142", n: "Fastest. Replies in order." },
+            { t: "Call", v: "(404) 555-0142", h: "tel:+14045550142", n: "Mon–Fri 10–7, Sat–Sun 12–8." },
+            { t: "Email", v: "crew@sm-enterprises.com", h: "mailto:crew@sm-enterprises.com", n: "Replies same business day." },
+          ].map((c) => (
+            <a
+              key={c.t}
+              href={c.h}
+              className="group block rounded-sm border border-foreground/10 bg-foreground/[0.02] p-6 transition-colors hover:border-primary/40 hover:bg-foreground/[0.04]"
+            >
+              <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                {c.t}
+              </div>
+              <div
+                className="mt-3 text-xl text-foreground group-hover:text-primary"
+                style={{ fontFamily: "var(--font-display)" }}
+              >
+                {c.v}
+              </div>
+              <p className="mt-2 text-xs text-muted-foreground">{c.n}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      {/* Availability strip */}
+      <section className="mx-auto max-w-[1200px] px-6 pb-20 lg:px-10">
+        <div className="grid gap-6 rounded-sm border border-foreground/10 bg-foreground/[0.02] p-8 md:grid-cols-4 md:p-10">
+          {[
+            { k: "Same week", l: "Most bookings" },
+            { k: "< 1 hr", l: "Avg text reply" },
+            { k: "40°F+", l: "Detail temp floor" },
+            { k: "25 mi", l: "No trip fee" },
+          ].map((s) => (
+            <div key={s.l}>
+              <div
+                className="text-3xl text-foreground md:text-4xl"
+                style={{ fontFamily: "var(--font-display)" }}
+              >
+                {s.k}
+              </div>
+              <div className="mt-1 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                {s.l}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
       <section className="mx-auto max-w-[1200px] px-6 pb-24 lg:px-10">
         <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
           Before you ask
