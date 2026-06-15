@@ -77,14 +77,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
+      { title: "S&M Enterpises" },
+      { name: "description", content: "Atlanta Business Insights provides comprehensive business research and analysis for the Atlanta area." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { property: "og:title", content: "S&M Enterpises" },
+      { property: "og:description", content: "Atlanta Business Insights provides comprehensive business research and analysis for the Atlanta area." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:title", content: "S&M Enterpises" },
+      { name: "twitter:description", content: "Atlanta Business Insights provides comprehensive business research and analysis for the Atlanta area." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/cb904bfa-c0c0-4acf-839a-a9cb7363722d/id-preview-9ebfa8c0--7b997275-a769-4024-a120-d9aa01233a3b.lovable.app-1781391789186.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/cb904bfa-c0c0-4acf-839a-a9cb7363722d/id-preview-9ebfa8c0--7b997275-a769-4024-a120-d9aa01233a3b.lovable.app-1781391789186.png" },
     ],
     links: [
       {
