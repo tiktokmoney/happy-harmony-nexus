@@ -276,8 +276,10 @@ function ContactForm() {
   const [method, setMethod] = useState<ContactMethod>("text");
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [submitting, setSubmitting] = useState(false);
+  const [serverError, setServerError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     const data = {
@@ -298,7 +300,24 @@ function ContactForm() {
       return;
     }
     setErrors({});
-    setSubmitted(true);
+    setServerError(null);
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/public/contact-submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(parsed.data),
+      });
+      if (!res.ok) {
+        const j = await res.json().catch(() => ({}));
+        throw new Error(j.error || "Submission failed");
+      }
+      setSubmitted(true);
+    } catch (err: any) {
+      setServerError(err?.message || "Something went wrong. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   if (submitted) {
@@ -441,11 +460,16 @@ function ContactForm() {
         <p className="-mt-2 text-xs text-destructive">{errors.consentCall}</p>
       )}
 
+      {serverError && (
+        <p className="text-xs text-destructive">{serverError}</p>
+      )}
+
       <button
         type="submit"
+        disabled={submitting}
         className="mt-2 inline-flex w-full cursor-pointer items-center justify-center gap-3 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
       >
-        Send request <span>→</span>
+        {submitting ? "Sending…" : <>Send request <span>→</span></>}
       </button>
     </form>
   );
