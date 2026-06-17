@@ -14,6 +14,48 @@ export type Database = {
   }
   public: {
     Tables: {
+      contact_submissions: {
+        Row: {
+          consent_call: boolean
+          consent_sms: boolean
+          created_at: string
+          email: string | null
+          id: string
+          message: string | null
+          method: string
+          name: string
+          phone: string | null
+          service: string | null
+          user_agent: string | null
+        }
+        Insert: {
+          consent_call?: boolean
+          consent_sms?: boolean
+          created_at?: string
+          email?: string | null
+          id?: string
+          message?: string | null
+          method: string
+          name: string
+          phone?: string | null
+          service?: string | null
+          user_agent?: string | null
+        }
+        Update: {
+          consent_call?: boolean
+          consent_sms?: boolean
+          created_at?: string
+          email?: string | null
+          id?: string
+          message?: string | null
+          method?: string
+          name?: string
+          phone?: string | null
+          service?: string | null
+          user_agent?: string | null
+        }
+        Relationships: []
+      }
       email_send_log: {
         Row: {
           created_at: string
