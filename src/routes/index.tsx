@@ -148,12 +148,12 @@ function Index() {
               <span className="h-2 w-2 rounded-full bg-primary-foreground/70 transition-transform group-hover:scale-150" />
             </button>
             <a
-              href="tel:+14045550199"
+              href="tel:+16785922039"
               className="group inline-flex items-center gap-3 text-sm font-medium text-foreground"
             >
               <span className="font-mono text-xs text-muted-foreground">CALL</span>
               <span className="underline decoration-foreground/30 underline-offset-4 transition-colors group-hover:decoration-primary">
-                (404) 555&#x202F;·&#x202F;0199
+                (678) 592(404) 555&#x202F;·&#x202F;0199#x202F;·(404) 555&#x202F;·&#x202F;0199#x202F;2039
               </span>
             </a>
           </div>
@@ -473,10 +473,10 @@ function Index() {
               </div>
               <div>
                 <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Contact</div>
-                <a href="tel:+14045550199" className="mt-2 block text-foreground hover:text-primary">
-                  (404) 555·0199
+                <a href="tel:+16785922039" className="mt-2 block text-foreground hover:text-primary">
+                  (678) 592·2039
                 </a>
-                <a href="sms:+14045550199" className="block text-muted-foreground hover:text-primary">
+                <a href="sms:+16785922039" className="block text-muted-foreground hover:text-primary">
                   Text anytime
                 </a>
               </div>
@@ -534,10 +534,10 @@ function Index() {
                 <span className="h-2 w-2 rounded-full bg-primary-foreground/70" />
               </button>
               <a
-                href="tel:+14045550199"
+                href="tel:+16785922039"
                 className="text-sm font-medium underline decoration-foreground/30 underline-offset-4 hover:decoration-primary"
               >
-                Or call (404) 555·0199
+                Or call (678) 592·2039
               </a>
             </div>
           </div>

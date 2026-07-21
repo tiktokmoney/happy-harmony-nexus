@@ -188,8 +188,8 @@ function ContactPage() {
         </h2>
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {[
-            { t: "Text", v: "(404) 555-0142", h: "sms:+14045550142", n: "Fastest. Replies in order." },
-            { t: "Call", v: "(404) 555-0142", h: "tel:+14045550142", n: "Mon–Fri 10–7, Sat–Sun 12–8." },
+            { t: "Text", v: "(678) 592-2039", h: "sms:+16785922039", n: "Fastest. Replies in order." },
+            { t: "Call", v: "(678) 592-2039", h: "tel:+16785922039", n: "Mon–Fri 10–7, Sat–Sun 12–8." },
             { t: "Email", v: "crew@sm-enterprises.com", h: "mailto:crew@sm-enterprises.com", n: "Replies same business day." },
           ].map((c) => (
             <a

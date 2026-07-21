@@ -84,7 +84,7 @@ export const template = {
   previewData: {
     name: 'Jane Doe',
     method: 'text',
-    phone: '(404) 555-0142',
+    phone: '(678) 592-2039',
     service: 'Mobile detail — SUV',
     message: 'Looking to book this weekend if possible.',
     submittedAt: new Date().toISOString(),
