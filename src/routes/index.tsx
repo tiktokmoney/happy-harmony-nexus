@@ -486,13 +486,13 @@ function Index() {
               <div className="mb-3 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Hours</div>
               <ul className="divide-y divide-foreground/10 text-sm">
                 {[
-                  ["Monday", "08:00 — 20:00"],
-                  ["Tuesday", "08:00 — 20:00"],
-                  ["Wednesday", "08:00 — 20:00"],
-                  ["Thursday", "08:00 — 20:00"],
-                  ["Friday", "08:00 — 20:00"],
-                  ["Saturday", "08:00 — 20:00"],
-                  ["Sunday", "By appointment"],
+                  ["Monday", "10am – 7pm"],
+                  ["Tuesday", "10am – 7pm"],
+                  ["Wednesday", "10am – 7pm"],
+                  ["Thursday", "10am – 7pm"],
+                  ["Friday", "10am – 7pm"],
+                  ["Saturday", "12pm – 8pm"],
+                  ["Sunday", "12pm – 8pm (by appt)"],
                 ].map(([d, h]) => (
                   <li key={d} className="flex items-center justify-between py-2">
                     <span className="text-muted-foreground">{d}</span>
