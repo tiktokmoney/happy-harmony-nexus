@@ -153,7 +153,7 @@ function Index() {
             >
               <span className="font-mono text-xs text-muted-foreground">CALL</span>
               <span className="underline decoration-foreground/30 underline-offset-4 transition-colors group-hover:decoration-primary">
-                (678) 592(404) 555&#x202F;·&#x202F;0199#x202F;·(404) 555&#x202F;·&#x202F;0199#x202F;2039
+                (678) 592&#x202F;·&#x202F;2039
               </span>
             </a>
           </div>
